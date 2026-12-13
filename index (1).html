@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Castellanos Family AT&amp;T Bill Breakdown (Oct–Dec 2026)</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --card-border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-soft: rgba(56, 189, 248, 0.14);
+    --green: #34d399;
+    --green-soft: rgba(52, 211, 153, 0.14);
+    --amber: #fbbf24;
+    --amber-soft: rgba(251, 191, 36, 0.14);
+    --purple: #c084fc;
+    --purple-soft: rgba(192, 132, 252, 0.14);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    padding-bottom: 48px;
+  }
+  .container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  header {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 14px;
+  }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  h1 {
+    font-size: 20px;
+    margin: 0 0 6px;
+    font-weight: 800;
+  }
+  .subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 14px;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .stat-box {
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .stat-val {
+    font-size: 20px;
+    font-weight: 800;
+    margin-top: 2px;
+  }
+  .btn-primary {
+    width: 100%;
+    background: var(--accent);
+    color: #0f172a;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.1s ease, opacity 0.15s ease;
+  }
+  .btn-primary:active { transform: scale(0.98); }
+
+  /* Tabs */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    background: var(--card);
+    padding: 5px;
+    border-radius: 14px;
+    border: 1px solid var(--card-border);
+    margin-bottom: 12px;
+  }
+  .tab-btn {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 9px 4px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn.active {
+    background: var(--accent);
+    color: #0f172a;
+  }
+
+  /* Person Pills */
+  .filter-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin: 0 0 8px 2px;
+  }
+  .pills {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    scrollbar-width: none;
+  }
+  .pills::-webkit-scrollbar { display: none; }
+  .pill {
+    flex: 0 0 auto;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .pill.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* Info Banner */
+  .legend {
+    background: rgba(30, 41, 59, 0.7);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .legend strong { color: var(--text); }
+
+  /* Person Cards */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .card-header {
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    user-select: none;
+  }
+  .person-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .person-name {
+    font-size: 16px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .badge-ins { background: var(--purple-soft); color: var(--purple); }
+  .person-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+  .amount-wrap {
+    text-align: right;
+  }
+  .amount {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--green);
+  }
+  .tap-hint {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .card-body {
+    display: none;
+    padding: 0 16px 16px;
+    border-top: 1px solid rgba(51, 65, 85, 0.6);
+  }
+  .card.open .card-body { display: block; }
+  .card.open .tap-hint { color: var(--accent); }
+
+  .line-items {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    font-size: 13px;
+    gap: 12px;
+  }
+  .row-left { color: #e2e8f0; }
+  .row-note {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .row-val {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .monthly-mini {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--card-border);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .mini-pill {
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 7px 8px;
+    text-align: center;
+  }
+  .mini-pill span {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .mini-pill strong {
+    font-size: 13px;
+    color: var(--text);
+  }
+  .btn-copy-person {
+    margin-top: 12px;
+    width: 100%;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: var(--accent);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-copy-person:active { background: rgba(56, 189, 248, 0.22); }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: #34d399;
+    color: #0f172a;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    transition: transform 0.22s ease;
+    z-index: 999;
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="eyebrow">AT&amp;T Family Plan · Acct ••••9905</div>
+    <h1>Castellanos Family Bill Split</h1>
+    <p class="subtitle">Oct, Nov &amp; Dec 2026 bills · Taxes &amp; surcharges grouped per line for easy reading.</p>
+    <div class="hero-stats">
+      <div class="stat-box">
+        <div class="stat-label" id="periodLabel">3-Month Total (8 Lines)</div>
+        <div class="stat-val" id="periodTotal">$1,016.74</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Shared Plan / Line</div>
+        <div class="stat-val" id="sharedPerLine">$31.71</div>
+      </div>
+    </div>
+    <button class="btn-primary" id="copyGroupBtn">📋 Copy Group Text Summary</button>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" data-period="all">3-Mo Total</button>
+    <button class="tab-btn" data-period="dec">Dec '26</button>
+    <button class="tab-btn" data-period="nov">Nov '26</button>
+    <button class="tab-btn" data-period="oct">Oct '26</button>
+  </div>
+
+  <div class="filter-label">Tap Your Name to Filter</div>
+  <div class="pills" id="personPills"></div>
+
+  <div class="legend">
+    <strong>How splits work:</strong> Base unlimited plan ($84.52/mo) is split 8 ways ($10.57/line).
+    <strong>Protect Advantage Insurance</strong> ($50/mo Oct–Nov; $55/mo Dec) is split 4 ways between Josh, Julio, Cathy &amp; Jonathan.
+    HomeTech Protection &amp; late fee in Dec are 100% on Josh.
+  </div>
+
+  <div id="cardsContainer"></div>
+</div>
+
+<div class="toast" id="toast">Copied to clipboard!</div>
+
+<script>
+const BILL_DATA = {
+  meta: {
+    all: { label: "3-Month Total (8 Lines)", total: 1016.74, sharedNote: "$10.57/mo × 3", sharedDisplay: "$31.71" },
+    dec: { label: "Dec 2026 Bill (Issued Dec 3)", total: 368.80, sharedNote: "$84.52 ÷ 8 lines", sharedDisplay: "$10.57" },
+    nov: { label: "Nov 2026 Bill (Issued Nov 3)", total: 325.58, sharedNote: "$84.52 ÷ 8 lines", sharedDisplay: "$10.57" },
+    oct: { label: "Oct 2026 Bill (Issued Oct 3)", total: 322.36, sharedNote: "$84.52 ÷ 8 lines", sharedDisplay: "$10.57" }
+  },
+  people: [
+    {
+      name: "Josh",
+      phone: "404-935-8106",
+      device: "Galaxy S26 Ultra (512GB)",
+      hasInsurance: true,
+      months: {
+        oct: { total: 59.27, planAndAccess: 20.53, deviceNet: 5.55, insAndUpgrades: 22.50, taxesAndFees: 10.69, acctOnly: 0.00, notes: { device: "$41.67 installment − $36.12 trade-in", ins: "$12.50 Protect Adv (¼) + $10.00 Next Up", tax: "Line surcharges & TX taxes" } },
+        nov: { total: 59.27, planAndAccess: 20.53, deviceNet: 5.55, insAndUpgrades: 22.50, taxesAndFees: 10.69, acctOnly: 0.00, notes: { device: "$41.67 installment − $36.12 trade-in", ins: "$12.50 Protect Adv (¼) + $10.00 Next Up", tax: "Line surcharges & TX taxes" } },
+        dec: { total: 96.71, planAndAccess: 20.52, deviceNet: 5.55, insAndUpgrades: 23.75, taxesAndFees: 11.39, acctOnly: 35.50, notes: { device: "$41.67 installment − $36.12 trade-in", ins: "$13.75 Protect Adv (¼) + $10.00 Next Up", tax: "Line taxes + $0.29 acct tax share", acct: "$27.50 HomeTech Protection + $8.00 late fee" } }
+      }
+    },
+    {
+      name: "Julio",
+      phone: "469-525-9310",
+      device: "Galaxy S26 Ultra (256GB)",
+      hasInsurance: true,
+      months: {
+        oct: { total: 49.43, planAndAccess: 20.57, deviceNet: 0.00, insAndUpgrades: 22.50, taxesAndFees: 6.36, acctOnly: 0.00, notes: { device: "$36.12 installment − $36.12 promo credit", ins: "$12.50 Protect Adv (¼) + $10.00 Next Up", tax: "Line surcharges & SC taxes" } },
+        nov: { total: 49.43, planAndAccess: 20.57, deviceNet: 0.00, insAndUpgrades: 22.50, taxesAndFees: 6.36, acctOnly: 0.00, notes: { device: "$36.12 installment − $36.12 promo credit", ins: "$12.50 Protect Adv (¼) + $10.00 Next Up", tax: "Line surcharges & SC taxes" } },
+        dec: { total: 50.97, planAndAccess: 20.57, deviceNet: 0.00, insAndUpgrades: 23.75, taxesAndFees: 6.65, acctOnly: 0.00, notes: { device: "$36.12 installment − $36.12 promo credit", ins: "$13.75 Protect Adv (¼) + $10.00 Next Up", tax: "Line taxes + $0.29 acct tax share" } }
+      }
+    },
+    {
+      name: "Cathy",
+      phone: "469-525-9322",
+      device: "Galaxy S26 Ultra (256GB)",
+      hasInsurance: true,
+      months: {
+        oct: { total: 49.43, planAndAccess: 20.57, deviceNet: 0.00, insAndUpgrades: 22.50, taxesAndFees: 6.36, acctOnly: 0.00, notes: { device: "$36.12 installment − $36.12 promo credit", ins: "$12.50 Protect Adv (¼) + $10.00 Next Up", tax: "Line surcharges & SC taxes" } },
+        nov: { total: 49.43, planAndAccess: 20.57, deviceNet: 0.00, insAndUpgrades: 22.50, taxesAndFees: 6.36, acctOnly: 0.00, notes: { device: "$36.12 installment − $36.12 promo credit", ins: "$12.50 Protect Adv (¼) + $10.00 Next Up", tax: "Line surcharges & SC taxes" } },
+        dec: { total: 50.97, planAndAccess: 20.57, deviceNet: 0.00, insAndUpgrades: 23.75, taxesAndFees: 6.65, acctOnly: 0.00, notes: { device: "$36.12 installment − $36.12 promo credit", ins: "$13.75 Protect Adv (¼) + $10.00 Next Up", tax: "Line taxes + $0.29 acct tax share" } }
+      }
+    },
+    {
+      name: "Jonathan",
+      phone: "949-310-6193",
+      device: "Galaxy S25 (256GB)",
+      hasInsurance: true,
+      months: {
+        oct: { total: 37.34, planAndAccess: 20.57, deviceNet: -1.34, insAndUpgrades: 12.50, taxesAndFees: 5.61, acctOnly: 0.00, notes: { device: "$23.89 − $22.23 trade-in − $3.00 old ins. credit", ins: "$12.50 Protect Adv (¼ share)", tax: "Line surcharges & NC taxes" } },
+        nov: { total: 40.56, planAndAccess: 20.57, deviceNet: 1.66, insAndUpgrades: 12.50, taxesAndFees: 5.83, acctOnly: 0.00, notes: { device: "$23.89 installment − $22.23 trade-in", ins: "$12.50 Protect Adv (¼ share)", tax: "Line surcharges & NC taxes" } },
+        dec: { total: 42.10, planAndAccess: 20.57, deviceNet: 1.66, insAndUpgrades: 13.75, taxesAndFees: 6.12, acctOnly: 0.00, notes: { device: "$23.89 installment − $22.23 trade-in", ins: "$13.75 Protect Adv (¼ share)", tax: "Line taxes + $0.29 acct tax share" } }
+      }
+    },
+    {
+      name: "David",
+      phone: "469-525-9332",
+      device: "Galaxy S25 (256GB)",
+      hasInsurance: false,
+      months: {
+        oct: { total: 38.77, planAndAccess: 20.57, deviceNet: 1.66, insAndUpgrades: 10.00, taxesAndFees: 6.54, acctOnly: 0.00, notes: { device: "$23.89 installment − $22.23 trade-in", ins: "$10.00 Next Up Anytime", tax: "Line surcharges & NC taxes" } },
+        nov: { total: 38.77, planAndAccess: 20.57, deviceNet: 1.66, insAndUpgrades: 10.00, taxesAndFees: 6.54, acctOnly: 0.00, notes: { device: "$23.89 installment − $22.23 trade-in", ins: "$10.00 Next Up Anytime", tax: "Line surcharges & NC taxes" } },
+        dec: { total: 39.06, planAndAccess: 20.57, deviceNet: 1.66, insAndUpgrades: 10.00, taxesAndFees: 6.83, acctOnly: 0.00, notes: { device: "$23.89 installment − $22.23 trade-in", ins: "$10.00 Next Up Anytime", tax: "Line taxes + $0.29 acct tax share" } }
+      }
+    },
+    {
+      name: "Robyn",
+      phone: "603-398-8495",
+      device: "iPhone 17 Pro (256GB)",
+      hasInsurance: false,
+      months: {
+        oct: { total: 33.80, planAndAccess: 20.57, deviceNet: 7.50, insAndUpgrades: 0.00, taxesAndFees: 5.73, acctOnly: 0.00, notes: { device: "$30.56 installment − $23.06 trade-in", ins: "None", tax: "Line surcharges & TX taxes" } },
+        nov: { total: 33.80, planAndAccess: 20.57, deviceNet: 7.50, insAndUpgrades: 0.00, taxesAndFees: 5.73, acctOnly: 0.00, notes: { device: "$30.56 installment − $23.06 trade-in", ins: "None", tax: "Line surcharges & TX taxes" } },
+        dec: { total: 34.09, planAndAccess: 20.57, deviceNet: 7.50, insAndUpgrades: 0.00, taxesAndFees: 6.02, acctOnly: 0.00, notes: { device: "$30.56 installment − $23.06 trade-in", ins: "None", tax: "Line taxes + $0.29 acct tax share" } }
+      }
+    },
+    {
+      name: "Daniel",
+      phone: "617-699-9778",
+      device: "iPhone 18 Pro (256GB)",
+      hasInsurance: false,
+      months: {
+        oct: { total: 27.16, planAndAccess: 20.57, deviceNet: 0.00, insAndUpgrades: 0.00, taxesAndFees: 6.59, acctOnly: 0.00, notes: { device: "$33.34 installment − $33.34 trade-in", ins: "None", tax: "Line surcharges & MA taxes" } },
+        nov: { total: 27.16, planAndAccess: 20.57, deviceNet: 0.00, insAndUpgrades: 0.00, taxesAndFees: 6.59, acctOnly: 0.00, notes: { device: "$33.34 installment − $33.34 trade-in", ins: "None", tax: "Line surcharges & MA taxes" } },
+        dec: { total: 27.45, planAndAccess: 20.57, deviceNet: 0.00, insAndUpgrades: 0.00, taxesAndFees: 6.88, acctOnly: 0.00, notes: { device: "$33.34 installment − $33.34 trade-in", ins: "None", tax: "Line taxes + $0.29 acct tax share" } }
+      }
+    },
+    {
+      name: "Sara",
+      phone: "919-619-5412",
+      device: "iPhone 18 Pro (256GB)",
+      hasInsurance: false,
+      months: {
+        oct: { total: 27.16, planAndAccess: 20.57, deviceNet: 0.00, insAndUpgrades: 0.00, taxesAndFees: 6.59, acctOnly: 0.00, notes: { device: "$33.34 installment − $33.34 trade-in", ins: "None", tax: "Line surcharges & MA taxes" } },
+        nov: { total: 27.16, planAndAccess: 20.57, deviceNet: 0.00, insAndUpgrades: 0.00, taxesAndFees: 6.59, acctOnly: 0.00, notes: { device: "$33.34 installment − $33.34 trade-in", ins: "None", tax: "Line surcharges & MA taxes" } },
+        dec: { total: 27.45, planAndAccess: 20.57, deviceNet: 0.00, insAndUpgrades: 0.00, taxesAndFees: 6.88, acctOnly: 0.00, notes: { device: "$33.34 installment − $33.34 trade-in", ins: "None", tax: "Line taxes + $0.29 acct tax share" } }
+      }
+    }
+  ]
+};
+
+let currentPeriod = "all";
+let selectedPerson = "ALL";
+const openCards = new Set();
+
+const fmt = (n) => {
+  const sign = n < 0 ? "-" : "";
+  return `${sign}$${Math.abs(n).toFixed(2)}`;
+};
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+function copyText(text, label) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast(label)).catch(() => fallbackCopy(text, label));
+  } else {
+    fallbackCopy(text, label);
+  }
+}
+
+function fallbackCopy(text, label) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand("copy");
+  document.body.removeChild(ta);
+  showToast(label);
+}
+
+function getPersonData(person, period) {
+  if (period !== "all") {
+    const m = person.months[period];
+    return {
+      total: m.total,
+      planAndAccess: m.planAndAccess,
+      deviceNet: m.deviceNet,
+      insAndUpgrades: m.insAndUpgrades,
+      taxesAndFees: m.taxesAndFees,
+      acctOnly: m.acctOnly,
+      notes: m.notes
+    };
+  }
+  const o = person.months.oct, n = person.months.nov, d = person.months.dec;
+  return {
+    total: +(o.total + n.total + d.total).toFixed(2),
+    planAndAccess: +(o.planAndAccess + n.planAndAccess + d.planAndAccess).toFixed(2),
+    deviceNet: +(o.deviceNet + n.deviceNet + d.deviceNet).toFixed(2),
+    insAndUpgrades: +(o.insAndUpgrades + n.insAndUpgrades + d.insAndUpgrades).toFixed(2),
+    taxesAndFees: +(o.taxesAndFees + n.taxesAndFees + d.taxesAndFees).toFixed(2),
+    acctOnly: +(o.acctOnly + n.acctOnly + d.acctOnly).toFixed(2),
+    notes: {
+      device: d.notes.device,
+      ins: person.hasInsurance ? "Protect Adv (¼) + Next Up (if enrolled)" : d.notes.ins,
+      tax: "All line surcharges & state/local taxes (3 mos)"
+    }
+  };
+}
+
+function renderPills() {
+  const wrap = document.getElementById("personPills");
+  const names = ["ALL", ...BILL_DATA.people.map(p => p.name)];
+  wrap.innerHTML = names.map(name => `
+    <button class="pill ${selectedPerson === name ? "active" : ""}" data-name="${name}">
+      ${name === "ALL" ? "Everyone (8)" : name}
+    </button>
+  `).join("");
+
+  wrap.querySelectorAll(".pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      selectedPerson = btn.dataset.name;
+      if (selectedPerson !== "ALL") openCards.add(selectedPerson);
+      render();
+    });
+  });
+}
+
+function render() {
+  const meta = BILL_DATA.meta[currentPeriod];
+  document.getElementById("periodLabel").textContent = meta.label;
+  document.getElementById("periodTotal").textContent = fmt(meta.total);
+  document.getElementById("sharedPerLine").textContent = meta.sharedDisplay;
+
+  renderPills();
+
+  const filtered = selectedPerson === "ALL"
+    ? BILL_DATA.people
+    : BILL_DATA.people.filter(p => p.name === selectedPerson);
+
+  const container = document.getElementById("cardsContainer");
+  container.innerHTML = filtered.map(person => {
+    const d = getPersonData(person, currentPeriod);
+    const isOpen = openCards.has(person.name) || selectedPerson !== "ALL";
+    return `
+      <div class="card ${isOpen ? "open" : ""}" data-person="${person.name}">
+        <div class="card-header">
+          <div class="person-info">
+            <div class="avatar">${person.name.slice(0, 2).toUpperCase()}</div>
+            <div>
+              <div class="person-name">
+                ${person.name}
+                ${person.hasInsurance ? '<span class="badge badge-ins">Insurance</span>' : ''}
+              </div>
+              <div class="person-sub">${person.device} · ${person.phone}</div>
+            </div>
+          </div>
+          <div class="amount-wrap">
+            <div class="amount">${fmt(d.total)}</div>
+            <div class="tap-hint">${isOpen ? "Hide details ▲" : "Tap details ▼"}</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="line-items">
+            <div class="row">
+              <div class="row-left">
+                Shared Plan + Line Access
+                <span class="row-note">$10.57 shared plan + $10.00 net line access/mo</span>
+              </div>
+              <div class="row-val">${fmt(d.planAndAccess)}</div>
+            </div>
+            <div class="row">
+              <div class="row-left">
+                Phone Payment (Net)
+                <span class="row-note">${d.notes.device}</span>
+              </div>
+              <div class="row-val">${fmt(d.deviceNet)}</div>
+            </div>
+            <div class="row">
+              <div class="row-left">
+                Insurance &amp; Upgrade Add-Ons
+                <span class="row-note">${d.notes.ins}</span>
+              </div>
+              <div class="row-val">${fmt(d.insAndUpgrades)}</div>
+            </div>
+            <div class="row">
+              <div class="row-left">
+                Taxes &amp; Line Surcharges
+                <span class="row-note">${d.notes.tax}</span>
+              </div>
+              <div class="row-val">${fmt(d.taxesAndFees)}</div>
+            </div>
+            ${d.acctOnly > 0 ? `
+            <div class="row">
+              <div class="row-left">
+                Josh Account Add-Ons (Dec)
+                <span class="row-note">${d.notes.acct}</span>
+              </div>
+              <div class="row-val">${fmt(d.acctOnly)}</div>
+            </div>` : ""}
+          </div>
+
+          <div class="monthly-mini">
+            <div class="mini-pill"><span>Oct '26</span><strong>${fmt(person.months.oct.total)}</strong></div>
+            <div class="mini-pill"><span>Nov '26</span><strong>${fmt(person.months.nov.total)}</strong></div>
+            <div class="mini-pill"><span>Dec '26</span><strong>${fmt(person.months.dec.total)}</strong></div>
+          </div>
+
+          <button class="btn-copy-person" data-copy-person="${person.name}">
+            📲 Copy ${person.name}'s Text Summary
+          </button>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  container.querySelectorAll(".card-header").forEach(header => {
+    header.addEventListener("click", () => {
+      const name = header.parentElement.dataset.person;
+      if (openCards.has(name)) openCards.delete(name);
+      else openCards.add(name);
+      render();
+    });
+  });
+
+  container.querySelectorAll(".btn-copy-person").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const name = btn.dataset.copyPerson;
+      const p = BILL_DATA.people.find(x => x.name === name);
+      const tot3 = (p.months.oct.total + p.months.nov.total + p.months.dec.total).toFixed(2);
+      const msg = [
+        `AT&T Bill Breakdown — ${p.name} (${p.phone})`,
+        `• Oct 2026: $${p.months.oct.total.toFixed(2)}`,
+        `• Nov 2026: $${p.months.nov.total.toFixed(2)}`,
+        `• Dec 2026: $${p.months.dec.total.toFixed(2)}`,
+        `3-Month Total: $${tot3}`
+      ].join("\n");
+      copyText(msg, `Copied ${p.name}'s breakdown!`);
+    });
+  });
+}
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentPeriod = btn.dataset.period;
+    render();
+  });
+});
+
+document.getElementById("copyGroupBtn").addEventListener("click", () => {
+  const periodNames = {
+    all: "3-Month Total (Oct–Dec 2026)",
+    dec: "Dec 2026 Bill",
+    nov: "Nov 2026 Bill",
+    oct: "Oct 2026 Bill"
+  };
+  const lines = BILL_DATA.people.map(p => {
+    const d = getPersonData(p, currentPeriod);
+    return `• ${p.name}: ${fmt(d.total)}`;
+  });
+  const total = fmt(BILL_DATA.meta[currentPeriod].total);
+  const msg = `AT&T Family Bill — ${periodNames[currentPeriod]}\n${lines.join("\n")}\nTotal: ${total}`;
+  copyText(msg, "Copied group summary!");
+});
+
+render();
+</script>
+</body>
+</html>
